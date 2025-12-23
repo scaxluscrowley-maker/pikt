@@ -1,0 +1,173 @@
+<!--
++--------------------------------------------------------------------------------+
+| Esta doença tem causado um esquecimento repentino em minha vida. Há muito       |
+| tempo, viajei para um lugar considerado uma maravilha. Lá pude ver inúmeros     |
+| primos e familiares, quase como magos reunidos em um mesmo reino.               |
+|                                                                                 |
+| A sensação que experimentei é inexplicável, algo que ecoa além das palavras.    |
+| Gostaria de recordar esse lugar doce e distante, guardado nas brumas da memória.|
+|                                                                                 |
+| Se encontraste esta mensagem, deixo-te uma missão: reencontrar esse lugar,      |
+| a chave para tal seguindo a longitude da minha lembrança.                       |
++--------------------------------------------------------------------------------+
+-->
+
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio - Nível 3</title>
+    <style>
+        ::selection {
+            background-color: #ffff00;
+            color: #000000;
+        }
+        ::-moz-selection {
+            background-color: #ffff00;
+            color: #000000;
+        }
+
+        body {
+            background-color: #000000;
+            color: #000000;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .nivel-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.2rem;
+            color: #ffff00;
+            font-weight: bold;
+            border: 2px solid #ffff00;
+            padding: 10px;
+            text-transform: uppercase;
+            z-index: 20;
+        }
+
+        .header-dica {
+            margin-top: 50px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #ff0000;
+            z-index: 10;
+        }
+
+        .sequencia {
+            font-size: 1.5rem;
+            color: #ffffff;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #matrix-area {
+            font-size: 12px;
+            line-height: 10px;
+            white-space: pre;
+            user-select: text;
+            cursor: text;
+            margin-bottom: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nivel-tag">Nível 3</div>
+
+    <div class="header-dica">
+        VOCÊ PASSARÁ APENAS QUANDO DESTACAR O NÚMERO CORRETO
+        <div class="sequencia"> 97 149 197 ??? 313 </div>
+    </div>
+
+    <div id="matrix-area"></div>
+
+    <script>
+        const fonte = {
+            'A': [".###.", "#...#", "#####", "#...#", "#...#"],
+            'B': ["####.", "#...#", "####.", "#...#", "####."],
+            'C': [".####", "#....", "#....", "#....", ".####"],
+            'D': ["####.", "#...#", "#...#", "#...#", "####."],
+            'E': ["#####", "#....", "####.", "#....", "#####"],
+            'G': [".####", "#....", "#.###", "#...#", ".####"],
+            'H': ["#...#", "#...#", "#####", "#...#", "#...#"],
+            'I': ["#####", "..#..", "..#..", "..#..", "#####"],
+            'K': ["#...#", "#..#.", "###..", "#..#.", "#...#"],
+            'L': ["#....", "#....", "#....", "#....", "#####"],
+            'M': ["#...#", "##.##", "#.#.#", "#...#", "#...#"],
+            'N': ["#...#", "##..#", "#.#.#", "#..##", "#...#"],
+            'O': [".###.", "#...#", "#...#", "#...#", ".###."],
+            'P': ["####.", "#...#", "####.", "#....", "#...."],
+            'R': ["####.", "#...#", "####.", "#..#.", "#...#"],
+            'S': [".####", "#....", ".###.", "....#", "####."],
+            'T': ["#####", "..#..", "..#..", "..#..", "..#.."],
+            'U': ["#...#", "#...#", "#...#", "#...#", ".###."],
+            'W': ["#...#", "#...#", "#.#.#", "##.##", "#...#"],
+            'Y': ["#...#", ".#.#.", "..#..", "..#..", "..#.."],
+            ' ': [".....", ".....", ".....", ".....", "....."],
+            'Á': [".###.", "#...#", "#####", "#...#", "#...#"],
+            'É': ["#####", "#....", "####.", "#....", "#####"],
+        };
+
+        const dadosSeguros = [
+            { enc: "UEFSQUJFTlM=", num: "1" },
+            { enc: "VUs=", num: "2" },
+            { enc: "TE9OR0lUVURF", num: "3" },
+            { enc: "Qk9ERVJMSU5F", num: "4" },
+            { enc: "U1RPTkU=", num: "5" },
+            { enc: "U0VOSEE=", num: "6" },
+            { enc: "SEVOR0U=", num: "7" },
+            { enc: "QlJBU0lM", num: "8" },
+            { enc: "TElNQk8=", num: "9" }
+        ];
+
+        const LARGURA_LINHA = 150; 
+        const container = document.getElementById('matrix-area');
+
+        function desenharPalavra(palavra, numeroChar) {
+            let buffer = ["", "", "", "", ""]; 
+            for (let letra of palavra) {
+                let mapa = fonte[letra] || fonte[' '];
+                for (let i = 0; i < 5; i++) {
+                    let linhaPixels = mapa[i].replace(/#/g, numeroChar).replace(/\./g, "0");
+                    buffer[i] += linhaPixels + "0";
+                }
+            }
+            return buffer;
+        }
+
+        let conteudoFinal = "";
+
+        dadosSeguros.forEach(item => {
+            let textoReal = atob(item.enc); 
+
+            for(let k=0; k<8; k++) {
+                conteudoFinal += "0".repeat(LARGURA_LINHA) + "\n";
+            }
+
+            let linhasDaPalavra = desenharPalavra(textoReal, item.num);
+            
+            linhasDaPalavra.forEach(linha => {
+                let padding = Math.floor((LARGURA_LINHA - linha.length) / 2);
+                let esquerda = "0".repeat(Math.max(0, padding));
+                let direita = "0".repeat(Math.max(0, LARGURA_LINHA - linha.length - padding));
+                conteudoFinal += esquerda + linha + direita + "\n";
+            });
+        });
+
+        for(let k=0; k<10; k++) {
+            conteudoFinal += "0".repeat(LARGURA_LINHA) + "\n";
+        }
+
+        container.textContent = conteudoFinal;
+    </script>
+</body>
+</html>
